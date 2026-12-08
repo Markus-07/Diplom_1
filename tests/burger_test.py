@@ -1,12 +1,18 @@
-﻿import pytest
+import pytest
 from unittest.mock import MagicMock
 
 from praktikum.burger import Burger
 
 
-def test_new_burger_is_empty():
+def test_new_burger_has_no_bun():
     burger = Burger()
-    assert (burger.bun, burger.ingredients) == (None, [])
+    assert burger.bun is None
+
+
+def test_new_burger_has_no_ingredients():
+    burger = Burger()
+    assert burger.ingredients == []
+
 
 
 def test_set_buns():
@@ -67,6 +73,7 @@ def test_get_price_sums_bun_twice_and_ingredients(bun_price, sauce_price, fillin
     assert burger.get_price() == bun_price * 2 + sauce_price + filling_price
 
 
+
 def test_get_receipt_prints_full_order():
     bun = MagicMock()
     bun.get_name.return_value = "Краторная булка N-200i"
@@ -79,6 +86,7 @@ def test_get_receipt_prints_full_order():
     filling.get_name.return_value = "Говяжий метеорит"
     filling.get_type.return_value = "FILLING"
     filling.get_price.return_value = 100
+
 
     burger = Burger()
     burger.set_buns(bun)
@@ -94,3 +102,4 @@ def test_get_receipt_prints_full_order():
         "Price: 1190"
     )
     assert burger.get_receipt() == expected
+

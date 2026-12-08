@@ -13,6 +13,18 @@ class TestBun:
             ("red bun", 300),
         ],
     )
-    def test_bun_stores_name_and_price(self, name, price):
+    def test_bun_stores_name(self, name, price):
         bun = Bun(name, price)
-        assert (bun.get_name(), bun.get_price()) == (name, price)
+        assert bun.get_name() == name
+
+    @pytest.mark.parametrize(
+        "name, price",
+        [
+            ("black bun", 100),
+            ("white bun", 200),
+            ("red bun", 300),
+        ],
+    )
+    def test_bun_stores_price(self, name, price):
+        bun = Bun(name, price)
+        assert bun.get_price() == price
